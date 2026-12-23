@@ -45,7 +45,7 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 .unit.on rect{fill:#f6e9e4;stroke:var(--accent);stroke-width:2}
 .unit text{font-family:ui-monospace,Menlo,monospace;fill:var(--ink)}
 .unit .no{font-size:15px;font-weight:600}
-.unit .ar{font-size:9px;fill:var(--muted);direction:ltr}
+.unit .ar{font-size:8.5px;fill:var(--muted);direction:ltr}
 .unit .rline{fill:none;stroke:#c9c2b4;stroke-width:.7}
 .plate{fill:none;stroke:var(--ink);stroke-width:1.5}
 .core{fill:var(--soft);stroke:var(--line);stroke-width:1}
@@ -293,9 +293,12 @@ function drawFloor(){
       g.appendChild(svgEl('rect',{'class':'rline',x:rx+pad+rm[2][0]*iw,y:ry+pad+rm[2][1]*ih,
         width:rm[2][2]*iw,height:rm[2][3]*ih}));
     });
-    var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-4,'text-anchor':'middle'}); no.textContent=u.no;
-    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+12,'text-anchor':'middle'}); ar.textContent=u.a+' m² · '+arCount(rc(u),'غرفة واحدة','غرفتان','غرف');
-    g.appendChild(no); g.appendChild(ar);
+    var wb=Math.min(rw-8,70), hb=44;
+    g.appendChild(svgEl('rect',{x:rx+rw/2-wb/2,y:ry+rh/2-hb/2,width:wb,height:hb,fill:'#fff'}));
+    var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-2,'text-anchor':'middle'}); no.textContent=u.no;
+    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+11,'text-anchor':'middle'}); ar.textContent=u.a+' m²';
+    var ar2=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+21,'text-anchor':'middle'}); ar2.textContent=arCount(rc(u),'غرفة واحدة','غرفتان','غرف');
+    g.appendChild(no); g.appendChild(ar); g.appendChild(ar2);
     g.addEventListener('click',function(){openUnit(f.n,u);});
     s.appendChild(g);
   });
