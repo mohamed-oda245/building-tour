@@ -45,7 +45,7 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 .unit.on rect{fill:#f6e9e4;stroke:var(--accent);stroke-width:2}
 .unit text{font-family:ui-monospace,Menlo,monospace;fill:var(--ink)}
 .unit .no{font-size:15px;font-weight:600}
-.unit .ar{font-size:10px;fill:var(--muted)}
+.unit .ar{font-size:10px;fill:var(--muted);direction:ltr}
 .plate{fill:none;stroke:var(--ink);stroke-width:1.5}
 .core{fill:var(--soft);stroke:var(--line);stroke-width:1}
 #v-unit{background:#0e0f11}
@@ -217,7 +217,7 @@ function(){Za=!0;clearTimeout(Qa);C&&C.destroy();Sa&&(g.removeEventListener("mou
 $,!1),g.removeEventListener("mouseleave",ma,!1));s.innerHTML="";s.classList.remove("pnlm-container")}}return{viewer:function(g,k){return new Ba(g,k)}}}(window,document);
 </script>
 <script>
-var ROOMS={"living": {"ar": "المعيشة", "pano": "living.jpg", "yaw": 80, "hs": [{"to": "balcony", "yaw": 93, "pitch": -6, "t": "البلكونة"}, {"to": "kitchen", "yaw": 158, "pitch": -6, "t": "المطبخ"}, {"to": "bedroom", "yaw": -100, "pitch": -6, "t": "غرفة النوم"}]}, "kitchen": {"ar": "المطبخ", "pano": "kitchen.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -170, "pitch": -6, "t": "المعيشة"}]}, "bedroom": {"ar": "غرفة النوم", "pano": "bedroom.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -104, "pitch": -6, "t": "المعيشة"}, {"to": "bathroom", "yaw": 151, "pitch": -6, "t": "الحمام"}]}, "bathroom": {"ar": "الحمام", "pano": "bathroom.jpg", "yaw": 0, "hs": [{"to": "bedroom", "yaw": -160, "pitch": -6, "t": "غرفة النوم"}]}, "balcony": {"ar": "البلكونة", "pano": "balcony.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": 165, "pitch": -6, "t": "المعيشة"}]}}, PLAN={"living": [0.03, 0.03, 0.5, 0.5], "kitchen": [0.56, 0.03, 0.41, 0.31], "bedroom": [0.56, 0.36, 0.41, 0.3], "bedroom2": [0.56, 0.69, 0.41, 0.28], "bathroom": [0.03, 0.56, 0.23, 0.41], "balcony": [0.29, 0.56, 0.24, 0.41]}, PLAN_AR={"living": "معيشة", "kitchen": "مطبخ", "bedroom": "نوم", "bedroom2": "نوم ٢", "bathroom": "حمام", "balcony": "بلكونة"}, FLOORS=[{"n": 1, "units": [{"no": "١٠١", "t": "A", "a": 145, "r": [0, 0, 0.5, 1]}, {"no": "١٠٢", "t": "B", "a": 110, "r": [0.5, 0, 0.5, 1]}]}, {"n": 2, "units": [{"no": "٢٠١", "t": "B", "a": 110, "r": [0, 0, 0.5, 1]}, {"no": "٢٠٢", "t": "A", "a": 145, "r": [0.5, 0, 0.5, 1]}]}, {"n": 3, "units": [{"no": "٣٠١", "t": "A", "a": 145, "r": [0, 0, 0.34, 1]}, {"no": "٣٠٢", "t": "C", "a": 85, "r": [0.34, 0, 0.3, 1]}, {"no": "٣٠٣", "t": "B", "a": 110, "r": [0.64, 0, 0.36, 1]}]}, {"n": 4, "units": [{"no": "٤٠١", "t": "B", "a": 110, "r": [0, 0, 0.36, 1]}, {"no": "٤٠٢", "t": "A", "a": 145, "r": [0.36, 0, 0.34, 1]}, {"no": "٤٠٣", "t": "C", "a": 85, "r": [0.7, 0, 0.3, 1]}]}, {"n": 5, "units": [{"no": "٥٠١", "t": "A", "a": 180, "r": [0, 0, 0.58, 1]}, {"no": "٥٠٢", "t": "B", "a": 120, "r": [0.58, 0, 0.42, 1]}]}, {"n": 6, "units": [{"no": "٦٠١", "t": "P", "a": 210, "r": [0, 0, 1, 1]}]}], CFG={"default": {"firstScene": "living", "sceneFadeDuration": 180, "showControls": false, "autoLoad": false, "hfov": 100, "minHfov": 75, "maxHfov": 110, "friction": 0.14, "backgroundColor": [14, 15, 17], "showFullscreenCtrl": false, "dragBlocked": false}, "scenes": {"living": {"type": "equirectangular", "panorama": "living.jpg", "hfov": 100, "yaw": 80}, "kitchen": {"type": "equirectangular", "panorama": "kitchen.jpg", "hfov": 100, "yaw": 0}, "bedroom": {"type": "equirectangular", "panorama": "bedroom.jpg", "hfov": 100, "yaw": 0}, "bathroom": {"type": "equirectangular", "panorama": "bathroom.jpg", "hfov": 100, "yaw": 0}, "balcony": {"type": "equirectangular", "panorama": "balcony.jpg", "hfov": 100, "yaw": 0}}};
+var ROOMS={"living": {"ar": "المعيشة", "pano": "living.jpg", "yaw": 80, "hs": [{"to": "balcony", "yaw": 93, "pitch": -6, "t": "البلكونة"}, {"to": "kitchen", "yaw": 158, "pitch": -6, "t": "المطبخ"}, {"to": "bedroom", "yaw": -100, "pitch": -6, "t": "غرفة النوم"}]}, "kitchen": {"ar": "المطبخ", "pano": "kitchen.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -170, "pitch": -6, "t": "المعيشة"}]}, "bedroom": {"ar": "غرفة النوم", "pano": "bedroom.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -104, "pitch": -6, "t": "المعيشة"}, {"to": "bathroom", "yaw": 151, "pitch": -6, "t": "الحمام"}]}, "bathroom": {"ar": "الحمام", "pano": "bathroom.jpg", "yaw": 0, "hs": [{"to": "bedroom", "yaw": -160, "pitch": -6, "t": "غرفة النوم"}]}, "balcony": {"ar": "البلكونة", "pano": "balcony.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": 165, "pitch": -6, "t": "المعيشة"}]}}, PLAN={"living": [0.03, 0.03, 0.5, 0.5], "kitchen": [0.56, 0.03, 0.41, 0.31], "bedroom": [0.56, 0.36, 0.41, 0.3], "bedroom2": [0.56, 0.69, 0.41, 0.28], "bathroom": [0.03, 0.56, 0.23, 0.41], "balcony": [0.29, 0.56, 0.24, 0.41]}, PLAN_AR={"living": "معيشة", "kitchen": "مطبخ", "bedroom": "نوم", "bedroom2": "نوم ٢", "bathroom": "حمام", "balcony": "بلكونة"}, FLOORS=[{"n": 1, "units": [{"no": "101", "t": "A", "a": 145, "r": [0, 0, 0.5, 1]}, {"no": "102", "t": "B", "a": 110, "r": [0.5, 0, 0.5, 1]}]}, {"n": 2, "units": [{"no": "201", "t": "B", "a": 110, "r": [0, 0, 0.5, 1]}, {"no": "202", "t": "A", "a": 145, "r": [0.5, 0, 0.5, 1]}]}, {"n": 3, "units": [{"no": "301", "t": "A", "a": 145, "r": [0, 0, 0.34, 1]}, {"no": "302", "t": "C", "a": 85, "r": [0.34, 0, 0.3, 1]}, {"no": "303", "t": "B", "a": 110, "r": [0.64, 0, 0.36, 1]}]}, {"n": 4, "units": [{"no": "401", "t": "B", "a": 110, "r": [0, 0, 0.36, 1]}, {"no": "402", "t": "A", "a": 145, "r": [0.36, 0, 0.34, 1]}, {"no": "403", "t": "C", "a": 85, "r": [0.7, 0, 0.3, 1]}]}, {"n": 5, "units": [{"no": "501", "t": "A", "a": 180, "r": [0, 0, 0.58, 1]}, {"no": "502", "t": "B", "a": 120, "r": [0.58, 0, 0.42, 1]}]}, {"n": 6, "units": [{"no": "601", "t": "P", "a": 210, "r": [0, 0, 1, 1]}]}], CFG={"default": {"firstScene": "living", "sceneFadeDuration": 180, "showControls": false, "autoLoad": true, "hfov": 100, "minHfov": 75, "maxHfov": 110, "friction": 0.14, "backgroundColor": [14, 15, 17], "showFullscreenCtrl": false, "dragBlocked": false}, "scenes": {"living": {"type": "equirectangular", "panorama": "living.jpg", "hfov": 100, "yaw": 80}, "kitchen": {"type": "equirectangular", "panorama": "kitchen.jpg", "hfov": 100, "yaw": 0}, "bedroom": {"type": "equirectangular", "panorama": "bedroom.jpg", "hfov": 100, "yaw": 0}, "bathroom": {"type": "equirectangular", "panorama": "bathroom.jpg", "hfov": 100, "yaw": 0}, "balcony": {"type": "equirectangular", "panorama": "balcony.jpg", "hfov": 100, "yaw": 0}}};
 var state={level:1,floor:null,unit:null,room:'living'};
 var viewer=null, hsEls=[];
 function el(id){return document.getElementById(id);}
@@ -225,7 +225,7 @@ function svgEl(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',
 
 function drawBuilding(){
   var s=el('building-svg'); s.innerHTML='';
-  var baseY=520, gap=66, w=200, dx=46, dy=26, x0=44;
+  var baseY=540, gap=64, w=200, dx=46, dy=26, x0=44;
   var g=svgEl('g',{});
   FLOORS.forEach(function(f,i){
     var y=baseY-i*gap;
@@ -239,6 +239,7 @@ function drawBuilding(){
     grp.addEventListener('click',function(){openFloor(f.n);});
     g.appendChild(grp);
   });
+  s.appendChild(svgEl('line',{x1:x0+18,y1:baseY-5*gap+6,x2:x0+18,y2:baseY+16,stroke:'#b9b2a4','stroke-width':1}));
   s.appendChild(g);
   s.appendChild(svgEl('line',{'class':'ground',x1:24,y1:baseY+16,x2:366,y2:baseY+16}));
   var hint=svgEl('text',{'class':'hintline',x:195,y:585,'text-anchor':'middle'});
@@ -268,7 +269,7 @@ function drawFloor(){
     var rx=X+u.r[0]*W, ry=Y+u.r[1]*H, rw=u.r[2]*W-2, rh=u.r[3]*H-2;
     g.appendChild(svgEl('rect',{x:rx,y:ry,width:rw,height:rh}));
     var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-2,'text-anchor':'middle'}); no.textContent=u.no;
-    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+14,'text-anchor':'middle'}); ar.textContent=u.a+' م² · '+u.t;
+    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+14,'text-anchor':'middle'}); ar.textContent=u.a+' m² · Type '+u.t;
     g.appendChild(no); g.appendChild(ar);
     g.addEventListener('click',function(){openUnit(f.n,u);});
     s.appendChild(g);
@@ -279,7 +280,7 @@ function openUnit(n,u){
   state.level=3; state.unit=u; state.room='living';
   el('v-floor').className='view'; el('v-unit').className='view on';
   el('crumbs').innerHTML='<b>المبنى</b> / <b>الدور '+n+'</b> / <b>'+u.no+'</b>';
-  el('title').textContent=u.a+' م² · نوع '+u.t;
+  el('title').textContent=u.a+' m² · Type '+u.t;
   var hasPano=(u.t==='A'||u.t==='P');
   if(!hasPano){
     if(viewer){viewer.destroy();viewer=null;}
