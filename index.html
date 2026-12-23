@@ -46,6 +46,7 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 .unit text{font-family:ui-monospace,Menlo,monospace;fill:var(--ink)}
 .unit .no{font-size:15px;font-weight:600}
 .unit .ar{font-size:9px;fill:var(--muted);direction:ltr}
+.unit .rline{fill:none;stroke:#c9c2b4;stroke-width:.7}
 .plate{fill:none;stroke:var(--ink);stroke-width:1.5}
 .core{fill:var(--soft);stroke:var(--line);stroke-width:1}
 #v-unit{background:#0e0f11}
@@ -239,7 +240,7 @@ function svgEl(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',
 function roomsOf(u){return TYPES[u.t].rooms;}
 function rc(u){return roomsOf(u).length;}
 function toAr(n){var d='٠١٢٣٤٥٦٧٨٩';return String(n).replace(/[0-9]/g,function(c){return d[+c];});}
-function arCount(n,one,two,many){return n===1?one:(n===2?two:(n+' '+many));}
+function arCount(n,one,two,many){return n===1?one:(n===2?two:(toAr(n)+' '+many));}
 
 function drawBuilding(){
   var s=el('building-svg'); s.innerHTML='';
@@ -287,6 +288,11 @@ function drawFloor(){
     var g=svgEl('g',{'class':'unit'});
     var rx=X+u.r[0]*W, ry=Y+u.r[1]*H, rw=u.r[2]*W-2, rh=u.r[3]*H-2;
     g.appendChild(svgEl('rect',{x:rx,y:ry,width:rw,height:rh}));
+    var pad=4, iw=rw-pad*2, ih=rh-pad*2;
+    roomsOf(u).forEach(function(rm){
+      g.appendChild(svgEl('rect',{'class':'rline',x:rx+pad+rm[2][0]*iw,y:ry+pad+rm[2][1]*ih,
+        width:rm[2][2]*iw,height:rm[2][3]*ih}));
+    });
     var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-4,'text-anchor':'middle'}); no.textContent=u.no;
     var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+12,'text-anchor':'middle'}); ar.textContent=u.a+' m² · '+arCount(rc(u),'غرفة واحدة','غرفتان','غرف');
     g.appendChild(no); g.appendChild(ar);
