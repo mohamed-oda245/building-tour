@@ -21,7 +21,7 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 #back[disabled]{opacity:.35}
 #crumbs{font-size:13px;color:var(--muted)}
 #crumbs b{color:var(--ink);font-weight:600}
-#title{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+#title{margin-inline-start:auto;font-size:12px;color:var(--muted);direction:ltr}
 .view{position:absolute;inset:54px 0 0 0;display:none}
 .view.on{display:block}
 #building-svg{width:100%;height:100%;display:block}
@@ -45,7 +45,7 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 .unit.on rect{fill:#f6e9e4;stroke:var(--accent);stroke-width:2}
 .unit text{font-family:ui-monospace,Menlo,monospace;fill:var(--ink)}
 .unit .no{font-size:15px;font-weight:600}
-.unit .ar{font-size:10px;fill:var(--muted);direction:ltr}
+.unit .ar{font-size:9px;fill:var(--muted);direction:ltr}
 .plate{fill:none;stroke:var(--ink);stroke-width:1.5}
 .core{fill:var(--soft);stroke:var(--line);stroke-width:1}
 #v-unit{background:#0e0f11}
@@ -63,8 +63,8 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 #minimap .lbl{font:7px -apple-system,"Noto Kufi Arabic",sans-serif;fill:#4a463f}
 #minimap .lbl.cur{fill:#fff}
 #minimap .lbl.nop{fill:#8d8779}
-#note{position:absolute;bottom:10px;left:12px;right:12px;z-index:30;font-size:9.5px;line-height:1.5;color:#8b857c;
-  direction:ltr;text-align:center}
+#note{position:absolute;bottom:0;left:0;right:0;z-index:30;font-size:9.5px;line-height:1.5;color:#cfc8bd;
+  background:rgba(14,15,17,.9);padding:7px 12px;direction:ltr;text-align:center}
 #toast{position:absolute;left:50%;bottom:190px;transform:translateX(-50%);z-index:35;background:#14171a;color:#fff;
   font-size:12px;padding:8px 14px;border-radius:2px;opacity:0;transition:opacity .18s;pointer-events:none;direction:rtl}
 #toast.on{opacity:1}
@@ -269,7 +269,7 @@ function drawFloor(){
     var rx=X+u.r[0]*W, ry=Y+u.r[1]*H, rw=u.r[2]*W-2, rh=u.r[3]*H-2;
     g.appendChild(svgEl('rect',{x:rx,y:ry,width:rw,height:rh}));
     var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-2,'text-anchor':'middle'}); no.textContent=u.no;
-    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+14,'text-anchor':'middle'}); ar.textContent=u.a+' m² · Type '+u.t;
+    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+14,'text-anchor':'middle'}); ar.textContent=u.a+' m² · '+u.t;
     g.appendChild(no); g.appendChild(ar);
     g.addEventListener('click',function(){openUnit(f.n,u);});
     s.appendChild(g);
