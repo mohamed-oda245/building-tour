@@ -36,7 +36,7 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 .ground{stroke:var(--ink);stroke-width:1}
 .hintline{font:11px -apple-system,"Noto Kufi Arabic",sans-serif;fill:var(--muted)}
 #floor-wrap{position:absolute;inset:0;display:flex;flex-direction:column}
-#floor-head{padding:14px 16px 6px;display:flex;align-items:baseline;gap:8px}
+#floor-head{padding:14px 16px 6px;display:flex;align-items:baseline;gap:14px}
 #floor-head h2{margin:0;font-size:17px;font-weight:600}
 #floor-head span{font-size:12px;color:var(--muted)}
 #plan-svg{flex:1;width:100%;display:block}
@@ -308,13 +308,13 @@ function openUnit(n,u){
   state.level=3; state.unit=u; state.room='living';
   el('v-floor').className='view'; el('v-unit').className='view on';
   el('samplenote').className='off';
-  el('crumbs').innerHTML='<b>المبنى</b> / <b>الدور '+n+'</b> / <b>'+u.no+'</b>';
+  el('crumbs').innerHTML='<b>المبنى</b> / <b>الدور '+toAr(n)+'</b> / <b>'+u.no+'</b>';
   el('title').textContent=u.a+' m² · '+arCount(rc(u),'غرفة واحدة','غرفتان','غرف');
   var hasPano=(u.t==='A');
   if(!hasPano){
     if(viewer){viewer.destroy();viewer=null;}
     el('viewer').innerHTML=''; el('hs-layer').innerHTML='';
-    el('unit-top').querySelector('.rname').textContent='لا توجد صور ٣٦٠° لهذه الوحدة';
+    el('unit-top').querySelector('.rname').textContent='لا توجد صور ٣٦٠°';
     el('unit-top').querySelector('.uno').textContent=u.no;
     el('minimap').style.display='none';
     el('empty').className='on';
