@@ -75,6 +75,18 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 .hs .dot:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;border-radius:50%}
 .hs .cap{position:absolute;left:50%;top:46px;transform:translateX(-50%);white-space:nowrap;background:#14171a;color:#fff;
   font-size:11.5px;padding:4px 9px;border-radius:2px;direction:rtl}
+#samplenote{position:absolute;bottom:0;left:0;right:0;z-index:38;font-size:9.5px;line-height:1.6;color:var(--muted);
+  background:var(--paper);border-top:1px solid var(--line);padding:6px 14px;text-align:center;direction:ltr}
+#samplenote.off{display:none}
+#samplenote b{font-weight:600;color:#4a463f}
+#empty{position:absolute;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 40px}
+#empty.on{display:flex}
+#empty svg{width:196px;height:auto;display:block}
+#empty .t1{color:#f1eee7;font-size:13px;text-align:center;line-height:1.7;direction:rtl}
+#empty .t2{color:#8d8779;font-size:10.5px;text-align:center;direction:ltr;letter-spacing:.01em}
+#empty .room{fill:none;stroke:#5d5850;stroke-width:.8}
+#empty .lbl{font:6.5px -apple-system,"Noto Kufi Arabic",sans-serif;fill:#8d8779}
+#empty .plate{fill:none;stroke:#a8a29a;stroke-width:1}
 </style>
 </head>
 <body>
@@ -98,12 +110,14 @@ header{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;display:fle
 
   <section class="view" id="v-unit">
     <div id="viewer"></div>
+    <div id="empty"><div class="t1">لا توجد صور ٣٦٠° لهذه الوحدة</div><div class="t2">No 360 photography for this unit yet</div></div>
     <div id="hs-layer"></div>
     <div id="unit-top"><span class="rname">المعيشة</span><span class="uno"></span></div>
     <div id="minimap"></div>
     <div id="toast"></div>
     <div id="note">AI-generated staging, not a survey of a real flat · تصوير داخلي مولّد بالذكاء الاصطناعي</div>
   </section>
+  <div id="samplenote"><b>Sample data</b> · building, floors, unit numbers and areas are illustrative, not a real building · المبنى والأدوار وأرقام الوحدات والمساحات بيانات تجريبية وليست مبنى حقيقياً</div>
 </div>
 <script>// Pannellum 2.5.6, https://github.com/mpetroff/pannellum
 window.libpannellum=function(E,g,p){function Ba(K){function ja(a,e){return 1==a.level&&1!=e.level?-1:1==e.level&&1!=a.level?1:e.timestamp-a.timestamp}function Q(a,e){return a.level!=e.level?a.level-e.level:a.diff-e.diff}function ka(a,e,c,g,l,h){this.vertices=a;this.side=e;this.level=c;this.x=g;this.y=l;this.path=h.replace("%s",e).replace("%l",c).replace("%x",g).replace("%y",l)}function Ja(a,e,g,p,l){var h;var d=e.vertices;h=la(a,d.slice(0,3));var u=la(a,d.slice(3,6)),x=la(a,d.slice(6,9)),d=la(a,d.slice(9,
@@ -217,15 +231,17 @@ function(){Za=!0;clearTimeout(Qa);C&&C.destroy();Sa&&(g.removeEventListener("mou
 $,!1),g.removeEventListener("mouseleave",ma,!1));s.innerHTML="";s.classList.remove("pnlm-container")}}return{viewer:function(g,k){return new Ba(g,k)}}}(window,document);
 </script>
 <script>
-var ROOMS={"living": {"ar": "المعيشة", "pano": "living.jpg", "yaw": 80, "hs": [{"to": "balcony", "yaw": 93, "pitch": -6, "t": "البلكونة"}, {"to": "kitchen", "yaw": 158, "pitch": -6, "t": "المطبخ"}, {"to": "bedroom", "yaw": -100, "pitch": -6, "t": "غرفة النوم"}]}, "kitchen": {"ar": "المطبخ", "pano": "kitchen.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -170, "pitch": -6, "t": "المعيشة"}]}, "bedroom": {"ar": "غرفة النوم", "pano": "bedroom.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -104, "pitch": -6, "t": "المعيشة"}, {"to": "bathroom", "yaw": 151, "pitch": -6, "t": "الحمام"}]}, "bathroom": {"ar": "الحمام", "pano": "bathroom.jpg", "yaw": 0, "hs": [{"to": "bedroom", "yaw": -160, "pitch": -6, "t": "غرفة النوم"}]}, "balcony": {"ar": "البلكونة", "pano": "balcony.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": 165, "pitch": -6, "t": "المعيشة"}]}}, PLAN={"living": [0.03, 0.03, 0.5, 0.5], "kitchen": [0.56, 0.03, 0.41, 0.31], "bedroom": [0.56, 0.36, 0.41, 0.3], "bedroom2": [0.56, 0.69, 0.41, 0.28], "bathroom": [0.03, 0.56, 0.23, 0.41], "balcony": [0.29, 0.56, 0.24, 0.41]}, PLAN_AR={"living": "معيشة", "kitchen": "مطبخ", "bedroom": "نوم", "bedroom2": "نوم ٢", "bathroom": "حمام", "balcony": "بلكونة"}, FLOORS=[{"n": 1, "units": [{"no": "101", "t": "A", "a": 145, "r": [0, 0, 0.5, 1]}, {"no": "102", "t": "B", "a": 110, "r": [0.5, 0, 0.5, 1]}]}, {"n": 2, "units": [{"no": "201", "t": "B", "a": 110, "r": [0, 0, 0.5, 1]}, {"no": "202", "t": "A", "a": 145, "r": [0.5, 0, 0.5, 1]}]}, {"n": 3, "units": [{"no": "301", "t": "A", "a": 145, "r": [0, 0, 0.34, 1]}, {"no": "302", "t": "C", "a": 85, "r": [0.34, 0, 0.3, 1]}, {"no": "303", "t": "B", "a": 110, "r": [0.64, 0, 0.36, 1]}]}, {"n": 4, "units": [{"no": "401", "t": "B", "a": 110, "r": [0, 0, 0.36, 1]}, {"no": "402", "t": "A", "a": 145, "r": [0.36, 0, 0.34, 1]}, {"no": "403", "t": "C", "a": 85, "r": [0.7, 0, 0.3, 1]}]}, {"n": 5, "units": [{"no": "501", "t": "A", "a": 180, "r": [0, 0, 0.58, 1]}, {"no": "502", "t": "B", "a": 120, "r": [0.58, 0, 0.42, 1]}]}, {"n": 6, "units": [{"no": "601", "t": "P", "a": 210, "r": [0, 0, 1, 1]}]}], CFG={"default": {"firstScene": "living", "sceneFadeDuration": 180, "showControls": false, "autoLoad": true, "hfov": 100, "minHfov": 75, "maxHfov": 110, "friction": 0.14, "backgroundColor": [14, 15, 17], "showFullscreenCtrl": false, "dragBlocked": false}, "scenes": {"living": {"type": "equirectangular", "panorama": "living.jpg", "hfov": 100, "yaw": 80}, "kitchen": {"type": "equirectangular", "panorama": "kitchen.jpg", "hfov": 100, "yaw": 0}, "bedroom": {"type": "equirectangular", "panorama": "bedroom.jpg", "hfov": 100, "yaw": 0}, "bathroom": {"type": "equirectangular", "panorama": "bathroom.jpg", "hfov": 100, "yaw": 0}, "balcony": {"type": "equirectangular", "panorama": "balcony.jpg", "hfov": 100, "yaw": 0}}};
+var ROOMS={"living": {"ar": "المعيشة", "pano": "living.jpg", "yaw": 80, "hs": [{"to": "balcony", "yaw": 93, "pitch": -6, "t": "البلكونة"}, {"to": "kitchen", "yaw": 158, "pitch": -6, "t": "المطبخ"}, {"to": "bedroom", "yaw": -100, "pitch": -6, "t": "غرفة النوم"}]}, "kitchen": {"ar": "المطبخ", "pano": "kitchen.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -170, "pitch": -6, "t": "المعيشة"}]}, "bedroom": {"ar": "غرفة النوم", "pano": "bedroom.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": -104, "pitch": -6, "t": "المعيشة"}, {"to": "bathroom", "yaw": 151, "pitch": -6, "t": "الحمام"}]}, "bathroom": {"ar": "الحمام", "pano": "bathroom.jpg", "yaw": 0, "hs": [{"to": "bedroom", "yaw": -160, "pitch": -6, "t": "غرفة النوم"}]}, "balcony": {"ar": "البلكونة", "pano": "balcony.jpg", "yaw": 0, "hs": [{"to": "living", "yaw": 165, "pitch": -6, "t": "المعيشة"}]}}, TYPES={"A": {"rooms": [["living", "معيشة", [0.03, 0.03, 0.5, 0.5]], ["kitchen", "مطبخ", [0.56, 0.03, 0.41, 0.31]], ["bedroom", "نوم", [0.56, 0.36, 0.41, 0.3]], ["bedroom2", "نوم ٢", [0.56, 0.69, 0.41, 0.28]], ["bathroom", "حمام", [0.03, 0.56, 0.23, 0.41]], ["balcony", "بلكونة", [0.29, 0.56, 0.24, 0.41]]]}, "B": {"rooms": [["living", "معيشة", [0.03, 0.03, 0.6, 0.55]], ["kitchen", "مطبخ", [0.66, 0.03, 0.31, 0.34]], ["bedroom", "نوم", [0.66, 0.4, 0.31, 0.28]], ["bathroom", "حمام", [0.03, 0.61, 0.29, 0.36]], ["balcony", "بلكونة", [0.35, 0.61, 0.62, 0.36]]]}, "C": {"rooms": [["living", "معيشة", [0.03, 0.03, 0.56, 0.52]], ["kitchen", "مطبخ", [0.62, 0.03, 0.35, 0.3]], ["bedroom", "نوم", [0.62, 0.36, 0.35, 0.62]], ["bathroom", "حمام", [0.03, 0.58, 0.56, 0.39]]]}, "A2": {"rooms": [["living", "معيشة", [0.03, 0.03, 0.42, 0.46]], ["dining", "سفرة", [0.03, 0.52, 0.42, 0.45]], ["kitchen", "مطبخ", [0.48, 0.03, 0.26, 0.34]], ["bathroom", "حمام", [0.48, 0.4, 0.26, 0.26]], ["balcony", "بلكونة", [0.48, 0.69, 0.26, 0.28]], ["bedroom", "نوم", [0.77, 0.03, 0.2, 0.29]], ["bedroom2", "نوم ٢", [0.77, 0.35, 0.2, 0.29]], ["bedroom3", "نوم ٣", [0.77, 0.67, 0.2, 0.3]]]}, "B2": {"rooms": [["living", "معيشة", [0.03, 0.03, 0.55, 0.42]], ["dining", "سفرة", [0.03, 0.48, 0.3, 0.3]], ["bathroom", "حمام", [0.36, 0.48, 0.22, 0.3]], ["balcony", "بلكونة", [0.03, 0.81, 0.55, 0.16]], ["kitchen", "مطبخ", [0.61, 0.03, 0.36, 0.28]], ["bedroom", "نوم", [0.61, 0.34, 0.36, 0.26]], ["bedroom2", "نوم ٢", [0.61, 0.63, 0.36, 0.34]]]}, "P": {"rooms": [["living", "معيشة", [0.03, 0.03, 0.4, 0.4]], ["dining", "سفرة", [0.03, 0.46, 0.4, 0.3]], ["kitchen", "مطبخ", [0.46, 0.03, 0.24, 0.3]], ["bathroom", "حمام", [0.46, 0.36, 0.24, 0.26]], ["bathroom2", "حمام ٢", [0.46, 0.65, 0.24, 0.32]], ["bedroom", "نوم", [0.73, 0.03, 0.24, 0.26]], ["bedroom2", "نوم ٢", [0.73, 0.32, 0.24, 0.26]], ["bedroom3", "نوم ٣", [0.73, 0.61, 0.24, 0.26]], ["terrace", "تراس", [0.73, 0.9, 0.24, 0.07]]]}}, FLOORS=[{"n": 1, "units": [{"no": "101", "t": "A", "a": 145, "r": [0, 0, 0.5, 1]}, {"no": "102", "t": "B", "a": 110, "r": [0.5, 0, 0.5, 1]}]}, {"n": 2, "units": [{"no": "201", "t": "B", "a": 110, "r": [0, 0, 0.5, 1]}, {"no": "202", "t": "A", "a": 145, "r": [0.5, 0, 0.5, 1]}]}, {"n": 3, "units": [{"no": "301", "t": "A", "a": 145, "r": [0, 0, 0.34, 1]}, {"no": "302", "t": "C", "a": 85, "r": [0.34, 0, 0.3, 1]}, {"no": "303", "t": "B", "a": 110, "r": [0.64, 0, 0.36, 1]}]}, {"n": 4, "units": [{"no": "401", "t": "B", "a": 110, "r": [0, 0, 0.36, 1]}, {"no": "402", "t": "A", "a": 145, "r": [0.36, 0, 0.34, 1]}, {"no": "403", "t": "C", "a": 85, "r": [0.7, 0, 0.3, 1]}]}, {"n": 5, "units": [{"no": "501", "t": "A2", "a": 180, "r": [0, 0, 0.58, 1]}, {"no": "502", "t": "B2", "a": 120, "r": [0.58, 0, 0.42, 1]}]}, {"n": 6, "units": [{"no": "601", "t": "P", "a": 210, "r": [0, 0, 1, 1]}]}], CFG={"default": {"firstScene": "living", "sceneFadeDuration": 180, "showControls": false, "autoLoad": true, "hfov": 100, "minHfov": 75, "maxHfov": 110, "friction": 0.14, "backgroundColor": [14, 15, 17], "showFullscreenCtrl": false, "dragBlocked": false}, "scenes": {"living": {"type": "equirectangular", "panorama": "living.jpg", "hfov": 100, "yaw": 80}, "kitchen": {"type": "equirectangular", "panorama": "kitchen.jpg", "hfov": 100, "yaw": 0}, "bedroom": {"type": "equirectangular", "panorama": "bedroom.jpg", "hfov": 100, "yaw": 0}, "bathroom": {"type": "equirectangular", "panorama": "bathroom.jpg", "hfov": 100, "yaw": 0}, "balcony": {"type": "equirectangular", "panorama": "balcony.jpg", "hfov": 100, "yaw": 0}}};
 var state={level:1,floor:null,unit:null,room:'living'};
 var viewer=null, hsEls=[];
 function el(id){return document.getElementById(id);}
 function svgEl(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function roomsOf(u){return TYPES[u.t].rooms;}
+function rc(u){return roomsOf(u).length;}
 
 function drawBuilding(){
   var s=el('building-svg'); s.innerHTML='';
-  var baseY=540, gap=64, w=200, dx=46, dy=26, x0=44;
+  var baseY=498, gap=58, w=200, dx=46, dy=26, x0=44;
   var g=svgEl('g',{});
   FLOORS.forEach(function(f,i){
     var y=baseY-i*gap;
@@ -242,7 +258,7 @@ function drawBuilding(){
   s.appendChild(svgEl('line',{x1:x0+18,y1:baseY-5*gap+6,x2:x0+18,y2:baseY+16,stroke:'#b9b2a4','stroke-width':1}));
   s.appendChild(g);
   s.appendChild(svgEl('line',{'class':'ground',x1:24,y1:baseY+16,x2:366,y2:baseY+16}));
-  var hint=svgEl('text',{'class':'hintline',x:195,y:585,'text-anchor':'middle'});
+  var hint=svgEl('text',{'class':'hintline',x:195,y:556,'text-anchor':'middle'});
   hint.textContent='اختر دوراً من المبنى';
   s.appendChild(hint);
 }
@@ -250,6 +266,7 @@ function drawBuilding(){
 function openFloor(n){
   state.level=2; state.floor=n;
   el('v-building').className='view'; el('v-floor').className='view on'; el('v-unit').className='view';
+  el('samplenote').className='';
   drawFloor();
   el('crumbs').innerHTML='<b>المبنى</b> / <b>الدور '+n+'</b>';
   el('back').disabled=false;
@@ -268,8 +285,8 @@ function drawFloor(){
     var g=svgEl('g',{'class':'unit'});
     var rx=X+u.r[0]*W, ry=Y+u.r[1]*H, rw=u.r[2]*W-2, rh=u.r[3]*H-2;
     g.appendChild(svgEl('rect',{x:rx,y:ry,width:rw,height:rh}));
-    var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-2,'text-anchor':'middle'}); no.textContent=u.no;
-    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+14,'text-anchor':'middle'}); ar.textContent=u.a+' m² · '+u.t;
+    var no=svgEl('text',{'class':'no',x:rx+rw/2,y:ry+rh/2-4,'text-anchor':'middle'}); no.textContent=u.no;
+    var ar=svgEl('text',{'class':'ar',x:rx+rw/2,y:ry+rh/2+12,'text-anchor':'middle'}); ar.textContent=u.a+' m² · '+rc(u)+' غرف';
     g.appendChild(no); g.appendChild(ar);
     g.addEventListener('click',function(){openUnit(f.n,u);});
     s.appendChild(g);
@@ -279,24 +296,42 @@ function drawFloor(){
 function openUnit(n,u){
   state.level=3; state.unit=u; state.room='living';
   el('v-floor').className='view'; el('v-unit').className='view on';
+  el('samplenote').className='off';
   el('crumbs').innerHTML='<b>المبنى</b> / <b>الدور '+n+'</b> / <b>'+u.no+'</b>';
-  el('title').textContent=u.a+' m² · Type '+u.t;
-  var hasPano=(u.t==='A'||u.t==='P');
+  el('title').textContent=u.a+' m² · '+rc(u)+' غرف';
+  var hasPano=(u.t==='A');
   if(!hasPano){
     if(viewer){viewer.destroy();viewer=null;}
     el('viewer').innerHTML=''; el('hs-layer').innerHTML='';
     el('unit-top').querySelector('.rname').textContent='لا توجد صور ٣٦٠° لهذه الوحدة';
     el('unit-top').querySelector('.uno').textContent=u.no;
-    drawMinimap(null);
+    el('minimap').style.display='none';
+    el('empty').className='on';
+    drawEmpty(u);
     return;
   }
+  el('minimap').style.display='block';
+  el('empty').className='';
   if(!viewer){
     viewer=pannellum.viewer('viewer',CFG);
     viewer.on('animate',placeHs);
-    viewer.on('scenechange',function(id){state.room=id; setRoomName(id); drawMinimap(id); buildHs(id);});
+    viewer.on('scenechange',function(id){state.room=id; setRoomName(id); drawMinimap(u,id); buildHs(id);});
     viewer.on('load',placeHs);
   } else { viewer.loadScene('living'); }
-  setRoomName('living'); buildHs('living'); drawMinimap('living');
+  setRoomName('living'); buildHs('living'); drawMinimap(u,'living');
+}
+function drawEmpty(u){
+  var box=el('empty'), old=box.querySelector('svg');
+  if(old) box.removeChild(old);
+  var s=svgEl('svg',{viewBox:'0 0 100 100'});
+  s.appendChild(svgEl('rect',{'class':'plate',x:0.5,y:0.5,width:99,height:99}));
+  roomsOf(u).forEach(function(r){
+    var g=svgEl('g',{});
+    g.appendChild(svgEl('rect',{'class':'room',x:r[2][0]*100,y:r[2][1]*100,width:r[2][2]*100,height:r[2][3]*100}));
+    var t=svgEl('text',{'class':'lbl',x:(r[2][0]+r[2][2]/2)*100,y:(r[2][1]+r[2][3]/2)*100+2,'text-anchor':'middle'});
+    t.textContent=r[1]; g.appendChild(t); s.appendChild(g);
+  });
+  box.insertBefore(s, box.firstChild);
 }
 function setRoomName(id){
   el('unit-top').querySelector('.rname').textContent=ROOMS[id].ar;
@@ -330,20 +365,20 @@ function placeHs(){
 }
 function goRoom(id){
   if(!viewer||!ROOMS[id]) return;
-  viewer.loadScene(id); state.room=id; setRoomName(id); drawMinimap(id); buildHs(id);
+  viewer.loadScene(id); state.room=id; setRoomName(id); drawMinimap(state.unit,id); buildHs(id);
 }
-function drawMinimap(cur){
+function drawMinimap(u,cur){
   var box=el('minimap'); box.innerHTML='';
   var s=svgEl('svg',{viewBox:'0 0 100 100'});
   s.appendChild(svgEl('rect',{x:0,y:0,width:100,height:100,fill:'#fff',stroke:'#14171a','stroke-width':1}));
-  Object.keys(PLAN).forEach(function(k){
-    var r=PLAN[k], has=!!ROOMS[k];
+  roomsOf(u).forEach(function(r){
+    var k=r[0], has=(u.t==='A'&&!!ROOMS[k]);
     var g=svgEl('g',{});
     g.appendChild(svgEl('rect',{'class':'room'+(cur===k?' cur':'')+(has?'':' nop'),
-      x:r[0]*100,y:r[1]*100,width:r[2]*100,height:r[3]*100}));
+      x:r[2][0]*100,y:r[2][1]*100,width:r[2][2]*100,height:r[2][3]*100}));
     var t=svgEl('text',{'class':'lbl'+(cur===k?' cur':'')+(has?'':' nop'),
-      x:(r[0]+r[2]/2)*100,y:(r[1]+r[3]/2)*100+2.5,'text-anchor':'middle'});
-    t.textContent=PLAN_AR[k];
+      x:(r[2][0]+r[2][2]/2)*100,y:(r[2][1]+r[2][3]/2)*100+2.5,'text-anchor':'middle'});
+    t.textContent=r[1];
     g.appendChild(t);
     if(has){ g.addEventListener('click',function(){goRoom(k);}); }
     else { g.addEventListener('click',function(){toast('لا توجد صورة ٣٦٠° لهذه الغرفة');}); }
@@ -359,6 +394,7 @@ function toast(msg){
 function back(){
   if(state.level===3){
     state.level=2; el('v-unit').className='view'; el('v-floor').className='view on';
+    el('samplenote').className='';
     el('crumbs').innerHTML='<b>المبنى</b> / <b>الدور '+state.floor+'</b>';
     el('title').textContent='اضغط الوحدة للدخول'; drawFloor();
   } else if(state.level===2){
